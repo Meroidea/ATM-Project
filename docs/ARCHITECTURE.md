@@ -68,12 +68,28 @@ why the code is organised the way it is.
 
 ### `gui` — graphical terminal
 
-- **`ATMFrame`** is the window. It uses a `CardLayout` to swap between two
-  cards.
-- **`LoginPanel`** collects credentials and authenticates.
-- **`DashboardPanel`** shows the balance, action buttons and live history.
-- **`Theme`** and **`UiFactory`** centralise colours, fonts and widget styling
-  so the look stays consistent.
+The graphical ATM is modelled as real hardware and follows a small
+model-view-controller split:
+
+- **`AtmController`** is the state machine (the "logic board"). It holds the
+  current `ScreenState`, the digit input buffer and the signed-in account, and
+  exposes intent methods — `pressDigit`, `pressEnter`, `pressClear`,
+  `pressCancel`, `pressLeft`/`pressRight` — that the keys call. It owns no
+  banking rules; it delegates to `Bank` and `Account`.
+- **`ScreenState`** enumerates the screens (welcome, account entry, PIN, menu,
+  balance, deposit, withdraw, statement, receipt, locked, goodbye).
+- **`AtmScreen`** is the display. It paints the current state with Java 2D and
+  draws the context-sensitive soft-key labels flush with the physical keys.
+- **`AtmMachinePanel`** is the chassis. It paints the moulded body, screen
+  bezel and card/cash slots, lays out the eight soft-keys and the keypad with
+  absolute positioning so they align like hardware, and wires both the keys and
+  the physical keyboard to the controller.
+- **`ATMFrame`** simply centres the machine in a window.
+- **`Theme`** and **`UiFactory`** centralise colours, fonts and the custom
+  rounded-key rendering so the look stays consistent.
+
+The view reads state from the controller and repaints whenever the controller
+signals a change, so the two never drift out of sync.
 
 ## Key decisions
 

@@ -36,23 +36,41 @@ Launch it with:
 make run          # or: java -cp out com.meroidea.atm.Main
 ```
 
-### 1. Sign in
-Enter the account number and PIN, then click **Sign in** (or press Enter). After
-three incorrect attempts the terminal locks for safety.
+The window shows a full ATM: a display with a bezel, four **soft-keys** down
+each side, a numeric **keypad** with coloured **CANCEL / CLEAR / ENTER** keys,
+and card and cash slots.
 
-### 2. The dashboard
-Once signed in you'll see:
+You can operate every key with the mouse, or use your **physical keyboard**:
 
-- **Available balance** — your current balance, updated after every action.
-- **Deposit** — enter an amount to add funds.
-- **Withdraw** — enter an amount to take out; you'll be warned if funds are
+| Keyboard | Action |
+|---|---|
+| `0`–`9` | Type a digit |
+| `Enter` | ENTER (confirm) |
+| `Backspace` | CLEAR (erase your entry) |
+| `Esc` | CANCEL |
+
+### 1. Begin
+On the welcome screen, press **ENTER** to start.
+
+### 2. Sign in
+Type your **account number** and press **ENTER**, then type your **PIN** (shown
+as dots) and press **ENTER**. After three incorrect attempts the terminal locks.
+
+### 3. Choose an option
+The main menu maps options to the soft-keys beside the screen:
+
+- **Balance** — shows your available balance.
+- **Deposit** — type an amount, then **ENTER**, to add funds.
+- **Withdraw** — type an amount, then **ENTER**; you're warned if funds are
   insufficient.
-- **Refresh balance** — records a balance inquiry and confirms your balance.
-- **Transaction history** — a live, newest-first feed of everything you've done.
+- **Statement** — a mini statement of recent transactions.
+- **Withdraw / Exit** — on the right-hand soft-keys.
 
-### 3. Sign out
-Click **Sign out** (or **New session**) to return to the login screen for the
-next customer.
+Amounts are entered in the natural way — type `12000` for `$120.00`.
+
+### 4. Finish
+Choose **Exit** (right soft-key on the menu) to end your session and return the
+machine to the welcome screen for the next customer.
 
 ---
 

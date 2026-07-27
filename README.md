@@ -24,31 +24,29 @@ point-and-click graphical terminal and a keyboard-driven console.
 
 | | Feature | Details |
 |---|---|---|
-| 🖥️ | **Graphical terminal** | A themed Swing UI with a login screen, balance card, action buttons and a live transaction feed. |
-| ⌨️ | **Console terminal** | The familiar text ATM, now backed by the shared domain model. |
-| 🔐 | **PIN protection** | PINs are stored as salted SHA-256 hashes, never in clear text. Three failed attempts lock the session. |
+| 🏧 | **Realistic ATM terminal** | A hand-drawn Swing machine: display with bezel, four soft-keys down each side, a numeric keypad with coloured CANCEL / CLEAR / ENTER keys, plus card and cash slots. |
+| ⌨️ | **Keypad & keyboard input** | Drive it with the on-screen keypad or your physical keyboard (digits, Enter, Backspace = clear, Esc = cancel). |
+| 🧭 | **State-driven flow** | Welcome → account → PIN → menu → balance / deposit / withdraw / statement → receipt, just like a real machine. |
+| 🖥️ | **Console terminal** | The familiar text ATM, backed by the same domain model. |
+| 🔐 | **PIN protection** | PINs are stored as salted SHA-256 hashes, never in clear text. Three failed attempts lock the terminal. |
 | 💰 | **Accurate money** | All amounts use `BigDecimal`, so no floating-point cent errors. |
-| 🧾 | **Transaction history** | Every deposit, withdrawal and balance inquiry is journalled and shown newest-first. |
+| 🧾 | **Mini statement** | Every deposit, withdrawal and balance inquiry is journalled and shown newest-first. |
 | 🛡️ | **Guarded invariants** | Balances never go negative; deposits and withdrawals must be positive. |
 | 🧩 | **Layered design** | Clear separation between `model`, `service`, `cli`, `gui` and `util`. |
 
-## 📸 The graphical terminal
+## 📸 The ATM in action
 
-```
-┌───────────────────────────────────────────────────────────┐
-│  MeroBank                                        [ Sign out ]│
-│  Hello, Meroidea                                             │
-│                                                              │
-│  ┌── Available balance ──┐   ┌── Transaction history ─────┐  │
-│  │                       │   │ 27 Jul 00:07  Withdrawal    │  │
-│  │      $550.00          │   │           $50.00            │  │
-│  └───────────────────────┘   │           balance $550.00   │  │
-│  [ Deposit         ]         │ 27 Jul 00:07  Deposit       │  │
-│  [ Withdraw        ]         │           $100.00           │  │
-│  [ Refresh balance ]         │           balance $600.00   │  │
-│  [ New session     ]         └─────────────────────────────┘  │
-└───────────────────────────────────────────────────────────┘
-```
+<p align="center">
+  <img src="docs/images/atm-welcome.png" alt="Welcome screen" width="32%">
+  <img src="docs/images/atm-menu.png" alt="Main menu" width="32%">
+  <img src="docs/images/atm-receipt.png" alt="Cash dispensed receipt" width="32%">
+</p>
+
+<p align="center"><i>Welcome · Main menu · Withdrawal receipt</i></p>
+
+The labels beside the screen line up with the physical soft-keys, exactly as
+they do on a real cash machine. Everything is drawn with Java 2D — no images or
+third-party UI libraries.
 
 ## 🏁 Quick start
 
@@ -103,7 +101,7 @@ ATM-Project/
     ├── model/               # Account, Transaction, PIN security, exceptions
     ├── service/             # Bank (account directory + authentication)
     ├── cli/                 # ConsoleATM text terminal
-    ├── gui/                 # Swing terminal (frame, panels, theme)
+    ├── gui/                 # Swing ATM: machine chassis, screen, keypad, controller
     └── util/                # money formatting, input parsing
 ```
 
