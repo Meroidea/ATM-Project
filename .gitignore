@@ -1,0 +1,29 @@
+# Compiled class files
+*.class
+out/
+bin/
+build/
+target/
+
+# Generated source lists
+sources.txt
+
+# Packaged archives
+*.jar
+*.war
+
+# Logs
+*.log
+
+# IDE / editor metadata
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+*.swp
+
+# OS clutter
+.DS_Store
+Thumbs.db
