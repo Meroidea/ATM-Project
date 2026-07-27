@@ -27,7 +27,16 @@ public final class Main {
         Bank bank = Bank.withDemoData();
 
         boolean forceCli = args.length > 0 && args[0].equalsIgnoreCase("--cli");
-        if (forceCli || GraphicsEnvironment.isHeadless()) {
+        boolean headless = GraphicsEnvironment.isHeadless();
+
+        if (forceCli || headless) {
+            if (headless && !forceCli) {
+                System.out.println("No graphical display was detected (this is normal on online");
+                System.out.println("code runners and headless servers), so the console ATM is");
+                System.out.println("starting instead. To use the graphical ATM, run this on a");
+                System.out.println("computer with a desktop:  java -cp out com.meroidea.atm.Main");
+                System.out.println();
+            }
             try (Scanner scanner = new Scanner(System.in)) {
                 new ConsoleATM(bank, scanner).run();
             }
